@@ -13,6 +13,11 @@
 int nereer(const Student *a, const Student *b)
 {
         return strcmp(a->name, b->name) < 0;
+        if(strcmp(a->name, b->name) < 0)
+            return -1;
+        if(strcmp(a->name, b->name) == 0)
+            return 0;
+        return 1;
 }
 
 /*
@@ -21,7 +26,11 @@ int nereer(const Student *a, const Student *b)
 */
 int nasaar(const Student *a, const Student *b)
 {
-        /* функцийг гүйцээ */
+        if(a->age > b->age)
+            return -1;
+        if(a->age < b->age)
+            return 1;
+        return 0;
 }
 
 /*
@@ -30,7 +39,11 @@ int nasaar(const Student *a, const Student *b)
 */
 int golchoor(const Student *a, const Student *b)
 {
-        /* функцийг гүйцээ */
+         if(a->gpa > b->gpa)
+            return -1;
+        if(a->gpa < b->gpa)
+            return 1;
+        return 0;
 	
 }
 
