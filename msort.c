@@ -12,7 +12,6 @@
 */
 int nereer(const Student *a, const Student *b)
 {
-        return strcmp(a->name, b->name) < 0;
         if(strcmp(a->name, b->name) < 0)
             return -1;
         if(strcmp(a->name, b->name) == 0)
