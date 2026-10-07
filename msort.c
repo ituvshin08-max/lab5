@@ -12,7 +12,7 @@
 */
 int nereer(const Student *a, const Student *b)
 {
-        if(strcmp(a->name, b->name) < 0)
+        if(strcmp(a->name, b->name) > 0)
             return -1;
         if(strcmp(a->name, b->name) == 0)
             return 0;
@@ -57,7 +57,10 @@ void insertion_sort(Student a[],
                     int lo, int hi,
                     int (*less)(const Student *, const Student *))
 {
-        /* функцийг гүйцээ */	
+        	int i;
+            for(i = lo; i < hi;i++){
+                
+            }
 }
 
 /*
