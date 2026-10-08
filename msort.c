@@ -85,7 +85,21 @@ void merge(Student a[],
            int hi,
            int (*less)(const Student *, const Student *))
 {
-        int i, j;
+        int i, j, k;
+        k = lo;
+        for(i = lo;i <= hi;i++){
+            aux[i] = a[i];
+        }
+        for(i = lo;i <=mid; i++){
+            for(j = mid + 1;j <= hi;j++){
+                if(less(&a[i], &a[j]) < 0){
+                    a[k] = aux[j];
+                }
+                else{
+                    a[k] = aux[i];
+                }
+            }
+        }
 
 }
 
