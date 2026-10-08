@@ -124,6 +124,6 @@ void mergesort(Student a[],
         mid = (lo + hi) / 2;
         mergesort(a, aux, lo, mid, less);
         mergesort(a, aux, mid + 1, hi, less);
-
+        merge(a,aux , lo, mid, hi, less);
 
 }
