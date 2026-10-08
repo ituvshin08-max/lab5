@@ -85,7 +85,8 @@ void merge(Student a[],
            int hi,
            int (*less)(const Student *, const Student *))
 {
-        /* функцийг гүйцээ */
+        int i, j;
+
 }
 
 
@@ -101,5 +102,14 @@ void mergesort(Student a[],
                int hi,
                int (*less)(const Student *, const Student *))
 {
-        /* функцийг гүйцээ */        
+        if(hi - lo <= CUTOFF){
+            insertion_sort(a, lo, hi, less);
+            return;
+        }
+        int i, mid;
+        mid = (lo + hi) / 2;
+        mergesort(a, aux, lo, mid, less);
+        mergesort(a, aux, mid + 1, hi, less);
+
+
 }
