@@ -57,17 +57,20 @@ void insertion_sort(Student a[],
                     int lo, int hi,
                     int (*less)(const Student *, const Student *))
 {
-        	int i, j, t;
-            for(i = lo; i < hi;i++){
-                for(j = i;j > 0;j--){
-                  if(less(&t, &a[j-1]) > 0){
-
-                  }
-
+        	int i, j;
+            Student t;
+            for(i = lo + 1; i <= hi;i++){
+                for(j = i;j > lo;j--){
+                    if(less(&a[j], &a[j-1]) < 0){
+                         t = a[j - 1];
+                        a[j- 1] = a[j];
+                        a[j] = t;
+                    }
+                    else
+                        break;
                 }
             }
 }
-
 /*
   Нийлүүлсэн эрэмбэлэх аргын mege үйлдэл.
   Уг функц нь a хүснэгтэд [lo; mid], [mid+1; hi] завсарт
