@@ -61,7 +61,10 @@ void insertion_sort(Student a[],
             for(i = lo; i < hi;i++){
               t = a[i];
                 for(j = i;j > 0;j--){
-                  if(less(&t, &a[j-1]))
+                  if(less(&t, &a[j-1]) > 0){
+
+                  }
+
                 }
             }
 }
