@@ -96,12 +96,12 @@ void merge(Student a[],
                 else if(j > hi)
                     aux[k] = a[i++];
                 else if(less(&a[i], &a[j]) < 0){
-                    a[k] = aux[j];
-                    k++;
+                    a[k] = aux[i];
+                    i++;
                 }
                 else{
-                    a[k] = aux[i];
-                    k++;
+                    a[k] = aux[j];
+                    j++;
                 }
             }
         }
