@@ -57,9 +57,12 @@ void insertion_sort(Student a[],
                     int lo, int hi,
                     int (*less)(const Student *, const Student *))
 {
-        	int i;
+        	int i, j, t;
             for(i = lo; i < hi;i++){
-                
+              t = a[i];
+                for(j = i;j > 0;j--){
+                  if(less(&t, &a[j-1]))
+                }
             }
 }
 
