@@ -78,6 +78,7 @@ void insertion_sort(Student a[],
   aux хүснэгт нь нэмэлтээр ашиглах хүснэгт. Оюутнуудыг хооронд нь жишихдээ less функцэн
   заагчийг ашиглана.
 */
+
 void merge(Student a[],
            Student aux[],
            int lo,
@@ -85,26 +86,34 @@ void merge(Student a[],
            int hi,
            int (*less)(const Student *, const Student *))
 {
-        int i, j, k;
-        for(i = lo;i <= hi;i++){
-            aux[i] = a[i];
-        }
-        for(k = lo;k <=hi; k++){
-            if(i > mid)
-                aux[k] = a[j++];
-            else if(j > hi)
-                aux[k] = a[i++];
-            else if(less(&a[i], &a[j]) < 0){
-                a[k] = aux[i];
-                i++;
-            }
-            else{
-                a[k] = aux[j];
-                j++;
-            }
-        }
-}
+    int i, j, k;
 
+    for (i = lo; i <= hi; i++) {
+        aux[i] = a[i];
+    }
+
+    i = lo;
+    j = mid + 1;
+
+    for (k = lo; k <= hi; k++) {
+        if (i > mid) {
+            a[k] = aux[j];
+            j++;
+        }
+        else if (j > hi) {
+            a[k] = aux[i];
+            i++;
+        }
+        else if (less(&aux[i], &aux[j]) <= 0) {
+            a[k] = aux[i];
+            i++;
+        }
+        else {
+            a[k] = aux[j];
+            j++;
+        }
+    }
+}
 
 /*
   Нийлүүлсэн эрэмбэлэх функц.
@@ -122,7 +131,7 @@ void mergesort(Student a[],
             insertion_sort(a, lo, hi, less);
             return;
         }
-        int i, mid;
+        int mid;
         mid = (lo + hi) / 2;
         mergesort(a, aux, lo, mid, less);
         mergesort(a, aux, mid + 1, hi, less);
