@@ -13,10 +13,10 @@
 int nereer(const Student *a, const Student *b)
 {
         if(strcmp(a->name, b->name) > 0)
-            return -1;
+            return 1;
         if(strcmp(a->name, b->name) == 0)
             return 0;
-        return 1;
+        return -1;
 }
 
 /*
@@ -26,9 +26,9 @@ int nereer(const Student *a, const Student *b)
 int nasaar(const Student *a, const Student *b)
 {
         if(a->age > b->age)
-            return -1;
-        if(a->age < b->age)
             return 1;
+        if(a->age < b->age)
+            return -1;
         return 0;
 }
 
@@ -39,9 +39,9 @@ int nasaar(const Student *a, const Student *b)
 int golchoor(const Student *a, const Student *b)
 {
          if(a->gpa > b->gpa)
-            return -1;
-        if(a->gpa < b->gpa)
             return 1;
+        if(a->gpa < b->gpa)
+            return -1;
         return 0;
 	
 }
