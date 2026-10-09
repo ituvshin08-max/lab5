@@ -90,22 +90,19 @@ void merge(Student a[],
             aux[i] = a[i];
         }
         for(k = lo;k <=hi; k++){
-            for(j = mid + 1;j <= hi;j++){
-                if(i > mid)
-                    aux[k] = a[j++];
-                else if(j > hi)
-                    aux[k] = a[i++];
-                else if(less(&a[i], &a[j]) < 0){
-                    a[k] = aux[i];
-                    i++;
-                }
-                else{
-                    a[k] = aux[j];
-                    j++;
-                }
+            if(i > mid)
+                aux[k] = a[j++];
+            else if(j > hi)
+                aux[k] = a[i++];
+            else if(less(&a[i], &a[j]) < 0){
+                a[k] = aux[i];
+                i++;
+            }
+            else{
+                a[k] = aux[j];
+                j++;
             }
         }
-
 }
 
 
